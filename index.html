@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼豆图形生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>拼豆图形生成器</h1>
+            <p>上传图片，一键生成拼豆图纸</p>
+        </header>
+
+        <main>
+            <!-- 上传区域 -->
+            <section class="upload-section" id="drop-zone">
+                <input type="file" id="file-input" accept="image/png, image/jpeg" hidden>
+                <div class="upload-content">
+                    <svg class="upload-icon" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>点击选择或拖放图片到此处</p>
+                    <span class="file-hint">支持 JPG/PNG (最大 10MB)</span>
+                </div>
+            </section>
+
+            <!-- 错误提示 -->
+            <div id="error-message" class="error-message" style="display: none;"></div>
+
+            <!-- 控制面板 (默认隐藏，上传后显示) -->
+            <section id="controls-section" class="controls-section" style="display: none;">
+                <div class="view-controls">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="mode-3d-toggle">
+                        <span class="slider"></span>
+                        <span class="label-text">3D 视图模式</span>
+                    </label>
+                    <div id="3d-hints" class="hint-text" style="display: none;">
+                        <small>🖱️ 拖拽画布旋转视角 | 点击豆子查看坐标</small>
+                    </div>
+                </div>
+
+                <!-- 工具栏 -->
+                <div class="tools-bar">
+                    <button id="btn-erase-mode" class="tool-btn" title="点击消除同色豆子">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        消除颜色
+                    </button>
+                    <button id="btn-reset-colors" class="tool-btn secondary" title="重置所有颜色">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        重置
+                    </button>
+                    <span id="erase-hint" class="tool-hint" style="display: none;">请点击画面中的颜色进行消除</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="resolution-slider">分辨率 (拼豆数量): <span id="resolution-value">50</span>px</label>
+                    <input type="range" id="resolution-slider" min="10" max="100" value="50" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label for="color-count-slider">最大颜色数量: <span id="color-count-value">18</span>种</label>
+                    <input type="range" id="color-count-slider" min="2" max="18" value="18" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label for="brand-select">品牌色号:</label>
+                    <select id="brand-select">
+                        <option value="MARD">MARD</option>
+                        <option value="COCO">COCO</option>
+                        <option value="漫漫">漫漫</option>
+                        <option value="盼盼">盼盼</option>
+                        <option value="咪小窝">咪小窝</option>
+                        <option value="ID">ID</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label>操作提示</label>
+                    <p class="guide-text">拖动滑块调整精细度，点击下方按钮下载图纸。</p>
+                </div>
+            </section>
+
+            <!-- 预览区域 -->
+            <section id="preview-section" class="preview-section" style="display: none;">
+                <div class="canvas-container">
+                    <canvas id="pixel-canvas"></canvas>
+                    <!-- 豆子信息浮层 -->
+                    <div id="bead-info-tooltip" class="bead-tooltip" style="display: none;"></div>
+                </div>
+                <div id="loading-indicator" style="display: none;">处理中...</div>
+            </section>
+
+            <!-- 下载操作 -->
+            <section id="action-section" class="action-section" style="display: none;">
+                <div class="button-group">
+                    <button id="btn-download-img" class="btn primary">下载图片 (PNG)</button>
+                    <button id="btn-download-pdf" class="btn secondary">下载图纸 (PDF)</button>
+                </div>
+                <div class="pdf-options">
+                    <label><input type="radio" name="paper-size" value="a4" checked> A4</label>
+                    <label><input type="radio" name="paper-size" value="letter"> US Letter</label>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 拼豆图形生成器</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
